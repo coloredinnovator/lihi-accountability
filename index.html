@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LIHI Accountability — Public Intake & Incident Portal</title>
+  <style>
+    :root { --teal: #0d7963; --teal-dark: #095445; --bg: #f8fafc; --text: #1e293b; --border: rgba(13,121,99,0.2); }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 24px 16px; line-height: 1.6; }
+    .container { max-width: 600px; margin: 0 auto; background: white; border: 0.5px solid var(--border); border-radius: 12px; padding: 32px 24px; box-shadow: 0 4px 12px rgba(13,121,99,0.06); }
+    h1 { color: var(--teal); font-size: 24px; margin-bottom: 8px; }
+    p.sub { color: #64748b; font-size: 14px; margin-bottom: 24px; }
+    .badge { display: inline-block; background: #ccfbf1; color: var(--teal-dark); font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 6px; margin-bottom: 16px; }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #334155; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 0.5px solid #cbd5e1; border-radius: 8px; font-size: 14px; outline: none; }
+    input:focus, textarea:focus { border-color: var(--teal); box-shadow: 0 0 0 2px rgba(13,121,99,0.15); }
+    textarea { height: 110px; resize: vertical; }
+    button { width: 100%; padding: 12px; background: var(--teal); color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 15px; cursor: pointer; transition: background 0.2s; margin-top: 8px; }
+    button:hover { background: var(--teal-dark); }
+    .notice { font-size: 12px; color: #64748b; text-align: center; margin-top: 16px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge">EVIDENCE INTAKE REPOSITORY</div>
+    <h1>Report an Incident or Condition</h1>
+    <p class="sub">Documenting safety violations, neglect, or hazardous conditions at LIHI housing facilities.</p>
+    
+    <form id="intakeForm" onsubmit="event.preventDefault(); alert('Report received. Evidence log updated.');">
+      <div class="form-group">
+        <label for="building">Facility / Property Name</label>
+        <select id="building" required>
+          <option value="Clay Apartments">Clay Apartments (Seattle, WA)</option>
+          <option value="Other LIHI Facility">Other Low Income Housing Institute Property</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="incidentDate">Date of Incident / Observation</label>
+        <input type="date" id="incidentDate" required>
+      </div>
+
+      <div class="form-group">
+        <label for="category">Category of Violation</label>
+        <select id="category" required>
+          <option value="Safety & Security">Safety & Security Neglect</option>
+          <option value="Medical / Overdose Emergency">Emergency Response Failure</option>
+          <option value="Maintenance / Habitability">Habitability / Maintenance Failure</option>
+          <option value="Staff Retaliation / Conduct">Staff Misconduct / Retaliation</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Detailed Description of Incident</label>
+        <textarea id="description" placeholder="Provide factual details, unit numbers, staff involved, or emergency responder dispatch info..." required></textarea>
+      </div>
+
+      <div class="form-group">
+        <label for="contact">Contact Information (Optional / Confidential)</label>
+        <input type="text" id="contact" placeholder="Email or Phone (can leave blank for anonymous reports)">
+      </div>
+
+      <button type="submit">Submit Confidential Intake Record</button>
+    </form>
+    <div class="notice">Legal Action Reference: COMPLAINT FILED NOV 25, 2026. All communications handled under litigation work-product protections.</div>
+  </div>
+</body>
+</html>

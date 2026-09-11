@@ -1,0 +1,49 @@
+rules_version = '2';
+
+// ═══════════════════════════════════════════════════════════
+// LIHI Accountability — Firestore Security Rules
+// ═══════════════════════════════════════════════════════════
+// Deploy with: firebase deploy --only firestore:rules
+// ═══════════════════════════════════════════════════════════
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper functions for data validation
+    function incomingData() {
+      return request.resource.data;
+    }
+    
+    function hasRequiredFields() {
+      return incomingData().keys().hasAll(['facility', 'incidentDate', 'category', 'description', 'submittedAt']);
+    }
+
+    function isString(val) {
+      return val is string;
+    }
+    
+    function isValidReport() {
+      return hasRequiredFields()
+        && isString(incomingData().facility)
+        && isString(incomingData().incidentDate)
+        && isString(incomingData().category)
+        && isString(incomingData().description)
+        && incomingData().description.size() > 10 // Prevent empty spam
+        && incomingData().description.size() < 10000; // Cap size
+    }
+
+    // ── Intake Reports ──
+    match /intake_reports/{reportId} {
+      // Allow public submissions, but enforce schema validation to prevent spam
+      allow create: if isValidReport();
+
+      // Require authentication for reading / modifying reports
+      allow read, update, delete: if request.auth != null;
+    }
+
+    // ── Default: Deny everything else ──
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
